@@ -1,28 +1,39 @@
 # Aussie++ Flag
 
-Two Aussie++ source examples draw the Australian flag, and a Rust interpreter crate runs the examples. The sample currently prints a celebratory message after execution.
+A UTS Cyber Security challenge project with two Aussie++ examples that draw the Australian flag and a Rust interpreter crate. The interpreter supports upside-down mode. Learn more about Aussie++ in the [playground documentation](https://aussieplusplus.vercel.app/).
 
 ## Getting started
 
-Install Rust and Cargo. From `aussieplusplus/`, run:
+Install Rust and Cargo. From the repository root, run the right-side-up example:
 
 ```sh
-cargo run -- ../flag.aussie
+cargo run --manifest-path aussieplusplus/Cargo.toml -- flag-right-side-up.aussie
 ```
 
-Cargo builds and runs the interpreter; it prints `CHEERS C***!` after this sample executes.
+Run the upside-down example with:
 
-### Commands
+```sh
+cargo run --manifest-path aussieplusplus/Cargo.toml -- --upside-down flag.aussie
+```
 
-From `aussieplusplus/`, run `cargo fmt` and `cargo test`.
+The interpreter prints a celebratory message after a sample executes.
 
-## Security and Limitations
+## Development
 
-The repository contains example source and an interpreter; it does not declare a license. The sample's output includes profanity.
+From the repository root:
+
+```sh
+cargo fmt --manifest-path aussieplusplus/Cargo.toml
+cargo test --manifest-path aussieplusplus/Cargo.toml
+```
 
 ## Structure
 
-`aussieplusplus/` is the Rust crate and binary. `flag.aussie` and `flag-right-side-up.aussie` are runnable source examples.
+`aussieplusplus/` contains the Rust crate and interpreter binary. `flag.aussie` and `flag-right-side-up.aussie` are runnable source examples.
+
+## Limitations
+
+The repository does not declare a license. The interpreter's sample output includes profanity.
 
 ## References
 
@@ -33,7 +44,3 @@ The repository contains example source and an interpreter; it does not declare a
 ## Contributing
 
 Keep example changes runnable with the interpreter.
-
-## Credits and license
-
-No repository license file or crate license declaration is present. Ask the maintainer about reuse terms.
