@@ -1,59 +1,39 @@
-# UTS Cyber Security Challenge
+# Aussie++ Flag
 
+Two Aussie++ source examples draw the Australian flag, and a Rust interpreter crate runs the examples. The sample currently prints a celebratory message after execution.
 
-## What it does
+## Getting started
 
-Not applicable.
-
-## Prerequisites
-
-Not applicable.
-
-## Get started
-
-### Run the bundled interpreter
-The interpreter supports the playground’s upside-down mode:
+Install Rust and Cargo. From `aussieplusplus/`, run:
 
 ```sh
-cargo run --manifest-path aussieplusplus/Cargo.toml --bin flip -- flag-right-side-up.aussie > flag.aussie
-cargo run --manifest-path aussieplusplus/Cargo.toml --bin aussie_plus_plus -- --upside-down flag.aussie
+cargo run -- ../flag.aussie
 ```
 
-## Usage
+Cargo builds and runs the interpreter; it prints `CHEERS C***!` after this sample executes.
 
-### What it is
-A UTS Cyber Security challenge from down unda, written in Aussie++.
+### Commands
 
-Learn more about Aussie++ in the [Vercel documentation](https://aussieplusplus.vercel.app/).
+From `aussieplusplus/`, run `cargo fmt` and `cargo test`.
 
-## Configuration and security
+## Security and Limitations
 
-Not applicable.
+The repository contains example source and an interpreter; it does not declare a license. The sample's output includes profanity.
 
-## Development and structure
+## Structure
 
-Not applicable.
-
-## Validation
-
-Not applicable.
-
-## Deployment and operations
-
-Not applicable.
-
-## Data, privacy, and limitations
-
-Not applicable.
+`aussieplusplus/` is the Rust crate and binary. `flag.aussie` and `flag-right-side-up.aussie` are runnable source examples.
 
 ## References
 
-Not applicable.
+- [Rust crate manifest](aussieplusplus/Cargo.toml)
+- [Flag source](flag.aussie)
+- [Right-side-up source](flag-right-side-up.aussie)
 
 ## Contributing
 
-Not applicable.
+Keep example changes runnable with the interpreter.
 
 ## Credits and license
 
-Not applicable.
+No repository license file or crate license declaration is present. Ask the maintainer about reuse terms.
