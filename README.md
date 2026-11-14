@@ -4,64 +4,53 @@
 
 A UTS Cybersecurity Society CTF challenge involving Aussie++.
 
-- **Features:**
-  - Interpret Aussie++ programs from the command line.
-  - Run right-side-up and upside-down flag examples.
+**Features:**
+
+- Interpret Aussie++ programs from the command line.
+- Run right-side-up and upside-down flag examples.
+
+Aussie++ Flag lets you run two playful programs that draw the Australian flag with the interpreter.
 
 The [Aussie++ project on Kai's Portfolio](https://kaimacann.netlify.app/) links to this repository. Its live playground is currently hosted separately at [aussieplusplus.vercel.app](https://aussieplusplus.vercel.app/).
 
-## Configuration
+## Get started
 
-### Installation
-
-Install Rust and Cargo. From the repository root, run the right-side-up example:
+Install Rust and Cargo. From the repository root, run either example:
 
 ```sh
-cargo run --manifest-path aussieplusplus/Cargo.toml --bin aussie_plus_plus -- flag-right-side-up.aussie
+cargo run --bin aussie_plus_plus -- samples/flag-right-side-up.aussie
+cargo run --bin aussie_plus_plus -- --upside-down samples/flag.aussie
 ```
 
-Run the upside-down example with:
+The interpreter prints a celebratory message after a sample executes. This repository has no local web-server script; the interpreter runs from the command line.
 
-```sh
-cargo run --manifest-path aussieplusplus/Cargo.toml --bin aussie_plus_plus -- --upside-down flag.aussie
-```
+## Validation
 
-The interpreter prints a celebratory message after a sample executes.
+| Command | Purpose |
+| --- | --- |
+| `pnpm run hygiene:check` | Run the configured Terra Hygiene checks |
+| `cargo fmt -- --check` | Check Rust formatting |
+| `cargo clippy --all-targets -- -D warnings` | Run Rust lints |
+| `cargo test` | Run Rust unit tests |
+| `pnpm run test` | Run the project test suite and both sample programs |
+| `pnpm run build` | Build the interpreter and generated documentation |
 
-## Development
+Install Node.js and pnpm 10.30.3 before running the pnpm commands. Terra Hygiene runs the configured Rust formatting, Clippy, and `cargo check` commands from `quality.json`.
 
-### Local servers
+## Structure
 
-This repository has no local web-server script. The interpreter runs from the command line; its hosted playground is linked above.
+`src/` contains the Rust interpreter. `samples/` contains the runnable flag examples. `tests/todo.md` tracks open test ideas. `config/` contains formatting and quality configuration.
 
-From the repository root:
+## References
 
-```sh
-cargo fmt --manifest-path aussieplusplus/Cargo.toml
-cargo test --manifest-path aussieplusplus/Cargo.toml
-```
+- [Rust crate manifest](Cargo.toml)
+- [Flag source](samples/flag.aussie)
+- [Right-side-up example](samples/flag-right-side-up.aussie)
+- [License and private-use rights](LICENSE)
+- [Repository quality workflow](.github/workflows/repository-check.yml)
 
-Install Node.js and pnpm 10.30.3, then install the pinned Terra Hygiene CLI and run its full Rust workflow:
+The sample output includes profanity.
 
-```sh
-pnpm install
-pnpm run hygiene:check
-```
+## Contributing
 
-Hygiene 2.2.0 has no built-in Rust profile, so `quality.json` leaves JavaScript and TypeScript extensions empty and runs Rust formatting, Clippy, and `cargo check` directly. Build and functional tests remain separate.
-
-### Contributing
-
-Keep example changes runnable with the interpreter.
-
-## Repo
-
-### Structure
-
-`aussieplusplus/` contains the Rust crate and interpreter binary. `flag.aussie` and `flag-right-side-up.aussie` are runnable source examples.
-
-- [Right-side-up source](flag-right-side-up.aussie)
-
-## License
-
-No license file is present. Get permission from the repository owner before reusing or redistributing the source.
+Keep example changes runnable with the interpreter. Open pull requests against `development`, review the repository-check workflow, and keep unrelated changes out of the pull request.

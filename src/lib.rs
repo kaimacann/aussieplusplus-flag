@@ -11,6 +11,14 @@ pub mod runtime;
 pub mod token;
 pub mod upside_down;
 
+fn resolve_or_error(stmts: &mut [ast::Stmt]) -> Result<()> {
+    if Resolver::new().resolve(stmts) {
+        anyhow::bail!("Resolver reported one or more errors.");
+    }
+
+    Ok(())
+}
+
 pub fn interpret(src: &str) -> Result<()> {
     interpret_source(lexer::source::Regular::new(src.chars()))
 }
@@ -22,10 +30,7 @@ pub fn interpret_repl(src: &str, interpreter: &mut Interpreter, parser: &mut Par
     parser.reset(tokens);
     let mut stmts = parser.parse()?;
 
-    if Resolver::new().resolve(&mut stmts) {
-        return Ok(());
-    }
-
+    resolve_or_error(&mut stmts)?;
     interpreter.interpret(stmts)
 }
 
@@ -40,12 +45,31 @@ fn interpret_source<T: lexer::source::Source>(source: T) -> Result<()> {
     let mut parser = Parser::new(tokens);
     let mut stmts = parser.parse()?;
 
-    if Resolver::new().resolve(&mut stmts) {
-        return Ok(());
-    }
+    resolve_or_error(&mut stmts)?;
 
     let mut interpreter = Interpreter::new();
     interpreter.interpret(stmts)?;
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::interpret;
+
+    #[test]
+    fn resolver_errors_are_returned_to_the_caller() {
+        let result = interpret("G'DAY MATE!\nGIMME missing;\nCHEERS C***!");
+
+        assert!(result.is_err());
+        assert!(result.unwrap_err().to_string().contains("Resolver reported"));
+    }
+
+    #[test]
+    fn runtime_statement_errors_are_returned_to_the_caller() {
+        let result = interpret("G'DAY MATE!\nIMPOHT ME FUNC NotAFunction;\nCHEERS C***!");
+
+        assert!(result.is_err());
+        assert!(result.unwrap_err().to_string().contains("CAN'T FIND THE IMPORT NotAFunction"));
+    }
 }
