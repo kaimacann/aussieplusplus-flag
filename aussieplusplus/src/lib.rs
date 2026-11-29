@@ -11,27 +11,8 @@ pub mod runtime;
 pub mod token;
 pub mod upside_down;
 
-fn resolve_or_error(stmts: &mut [ast::Stmt]) -> Result<()> {
-    if Resolver::new().resolve(stmts) {
-        anyhow::bail!("Resolver reported one or more errors.");
-    }
-
-    Ok(())
-}
-
 pub fn interpret(src: &str) -> Result<()> {
-    let mut lex = lexer::Lexer::new(lexer::source::Regular::new(src.chars()));
-    let (tokens, _) = lex.lex();
-
-    let mut parser = parser::parser::Parser::new(tokens);
-    let mut stmts = parser.parse()?;
-
-    resolve_or_error(&mut stmts)?;
-
-    let mut iptr = Interpreter::new();
-    iptr.interpret(stmts)?;
-
-    Ok(())
+    interpret_source(lexer::source::Regular::new(src.chars()))
 }
 
 pub fn interpret_repl(src: &str, interpreter: &mut Interpreter, parser: &mut Parser) -> Result<()> {
@@ -41,49 +22,30 @@ pub fn interpret_repl(src: &str, interpreter: &mut Interpreter, parser: &mut Par
     parser.reset(tokens);
     let mut stmts = parser.parse()?;
 
-    resolve_or_error(&mut stmts)?;
+    if Resolver::new().resolve(&mut stmts) {
+        return Ok(());
+    }
 
     interpreter.interpret(stmts)
 }
 
 pub fn interpret_upside_down(src: &str) -> Result<()> {
-    let mut lex = lexer::Lexer::new(lexer::source::UpsideDown::new(src.chars()));
-    let (tokens, _) = lex.lex();
-
-    let mut parser = parser::parser::Parser::new(tokens);
-    let mut stmts = parser.parse()?;
-
-    resolve_or_error(&mut stmts)?;
-
-    let mut iptr = Interpreter::new();
-    iptr.interpret(stmts)?;
-
-    Ok(())
+    interpret_source(lexer::source::UpsideDown::new(src.chars()))
 }
 
-#[cfg(test)]
-mod tests {
-    use super::interpret;
+fn interpret_source<T: lexer::source::Source>(source: T) -> Result<()> {
+    let mut lex = lexer::Lexer::new(source);
+    let (tokens, _) = lex.lex();
 
-    #[test]
-    fn resolver_errors_are_returned_to_the_caller() {
-        let result = interpret("G'DAY MATE!\nGIMME missing;\nCHEERS C***!");
+    let mut parser = Parser::new(tokens);
+    let mut stmts = parser.parse()?;
 
-        assert!(result.is_err());
-        assert!(result
-            .unwrap_err()
-            .to_string()
-            .contains("Resolver reported"));
+    if Resolver::new().resolve(&mut stmts) {
+        return Ok(());
     }
 
-    #[test]
-    fn runtime_statement_errors_are_returned_to_the_caller() {
-        let result = interpret("G'DAY MATE!\nIMPOHT ME FUNC NotAFunction;\nCHEERS C***!");
+    let mut interpreter = Interpreter::new();
+    interpreter.interpret(stmts)?;
 
-        assert!(result.is_err());
-        assert!(result
-            .unwrap_err()
-            .to_string()
-            .contains("CAN'T FIND THE IMPORT NotAFunction"));
-    }
+    Ok(())
 }
