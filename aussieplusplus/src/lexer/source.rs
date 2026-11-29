@@ -62,7 +62,7 @@ impl<'a> Source for UpsideDown<'a> {
             None => None,
             Some(v) => {
                 let _ = self.dummy.insert(rightside_up(*v));
-                self.dummy.as_ref().take()
+                self.dummy.as_ref()
             }
         }
     }
@@ -73,5 +73,23 @@ impl<'a> Iterator for UpsideDown<'a> {
 
     fn next(&mut self) -> Option<char> {
         self.src.next().map(rightside_up)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Source, UpsideDown};
+
+    #[test]
+    fn upside_down_peek_matches_next_without_consuming_input() {
+        let mut source = UpsideDown::new("ab".chars());
+
+        assert_eq!(source.peek().copied(), Some('q'));
+        source.reset_peek();
+        assert_eq!(source.peek().copied(), Some('q'));
+        source.reset_peek();
+        assert_eq!(source.next(), Some('q'));
+        assert_eq!(source.next(), Some('a'));
+        assert_eq!(source.peek(), None);
     }
 }
