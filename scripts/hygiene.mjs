@@ -1,4 +1,4 @@
-import { runQualityFromCfg } from "@terra-symposium/standards-quality/cli";
+import { runQualityFromCfg } from "@terra-symposium/hygiene/cli";
 import { fileURLToPath } from "node:url";
 
 const configPath = fileURLToPath(new URL("../quality.json", import.meta.url));
