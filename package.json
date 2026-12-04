@@ -3,9 +3,9 @@
   "private": true,
   "packageManager": "pnpm@10.30.3",
   "scripts": {
-    "quality": "hygiene quality --warn",
-    "quality:check": "hygiene quality --all --warn",
-    "quality:all": "hygiene quality --all --warn",
+    "hygiene": "hygiene quality --warn",
+    "hygiene:check": "hygiene quality --all --warn",
+    "hygiene:all": "hygiene quality --all --warn",
     "format:check": "prettier --check README.md package.json quality.json eslint.config.mjs 'scripts/**/*.mjs'",
     "build": "cargo build --manifest-path aussieplusplus/Cargo.toml --all-targets && cargo doc --manifest-path aussieplusplus/Cargo.toml --no-deps",
     "test": "cargo test --manifest-path aussieplusplus/Cargo.toml && cargo run --manifest-path aussieplusplus/Cargo.toml --bin aussie_plus_plus -- flag-right-side-up.aussie && cargo run --manifest-path aussieplusplus/Cargo.toml --bin aussie_plus_plus -- --upside-down flag.aussie"

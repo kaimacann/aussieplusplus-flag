@@ -2,7 +2,7 @@
 
 ## Quality
 
-This repository contains Rust source only. Standards Quality 2.2.0 has no built-in Rust profile, so `quality.json` leaves the JavaScript and TypeScript source extensions empty and runs Rust formatting, Clippy, and `cargo check` directly. Build and functional test commands remain separate.
+This repository contains Rust source only. Standards Hygiene 2.2.0 has no built-in Rust profile, so `quality.json` leaves the JavaScript and TypeScript source extensions empty and runs Rust formatting, Clippy, and `cargo check` directly. Build and functional test commands remain separate.
 
 A UTS Cyber Security challenge project with two Aussie++ examples that draw the Australian flag and a Rust interpreter crate. The interpreter supports upside-down mode. Learn more about Aussie++ in the [playground documentation](https://aussieplusplus.vercel.app/).
 
@@ -31,11 +31,11 @@ cargo fmt --manifest-path aussieplusplus/Cargo.toml
 cargo test --manifest-path aussieplusplus/Cargo.toml
 ```
 
-Install Node.js and pnpm 10.30.3, then install the pinned Terra Quality CLI and run its full Rust workflow:
+Install Node.js and pnpm 10.30.3, then install the pinned Terra Hygiene CLI and run its full Rust workflow:
 
 ```sh
 pnpm install
-pnpm run quality:check
+pnpm run hygiene:check
 ```
 
 ## Structure
