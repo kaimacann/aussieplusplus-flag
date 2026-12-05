@@ -1,12 +1,14 @@
 # Aussie++ Flag
 
-## Quality
+## Overview
 
-This repository contains Rust source only. Standards Hygiene 2.2.0 has no built-in Rust profile, so `quality.json` leaves the JavaScript and TypeScript source extensions empty and runs Rust formatting, Clippy, and `cargo check` directly. Build and functional test commands remain separate.
+A UTS Cybersecurity Society CTF challenge involving Aussie++.
 
-A UTS Cyber Security challenge project with two Aussie++ examples that draw the Australian flag and a Rust interpreter crate. The interpreter supports upside-down mode. Learn more about Aussie++ in the [playground documentation](https://aussieplusplus.vercel.app/).
+The [Aussie++ project on Kai's Portfolio](https://kaimacann.netlify.app/) links to this repository. Its live playground is currently hosted separately at [aussieplusplus.vercel.app](https://aussieplusplus.vercel.app/).
 
-## Getting started
+## Configuration
+
+### Installation
 
 Install Rust and Cargo. From the repository root, run the right-side-up example:
 
@@ -38,20 +40,18 @@ pnpm install
 pnpm run hygiene:check
 ```
 
-## Structure
+Hygiene 2.2.0 has no built-in Rust profile, so `quality.json` leaves JavaScript and TypeScript extensions empty and runs Rust formatting, Clippy, and `cargo check` directly. Build and functional tests remain separate.
+
+### Structure
 
 `aussieplusplus/` contains the Rust crate and interpreter binary. `flag.aussie` and `flag-right-side-up.aussie` are runnable source examples.
 
-## Limitations
-
-The repository does not declare a license. The interpreter's sample output includes profanity.
-
-## References
+### References
 
 - [Rust crate manifest](aussieplusplus/Cargo.toml)
 - [Flag source](flag.aussie)
 - [Right-side-up source](flag-right-side-up.aussie)
 
-## Contributing
+### Contributing
 
 Keep example changes runnable with the interpreter.
