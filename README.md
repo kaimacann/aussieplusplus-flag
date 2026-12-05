@@ -1,8 +1,12 @@
-# Aussie++ Flag
+# Aussieplusplus Flag
 
 ## Overview
 
 A UTS Cybersecurity Society CTF challenge involving Aussie++.
+
+- **Features:**
+  - Interpret Aussie++ programs from the command line.
+  - Run right-side-up and upside-down flag examples.
 
 The [Aussie++ project on Kai's Portfolio](https://kaimacann.netlify.app/) links to this repository. Its live playground is currently hosted separately at [aussieplusplus.vercel.app](https://aussieplusplus.vercel.app/).
 
@@ -46,16 +50,18 @@ pnpm run hygiene:check
 
 Hygiene 2.2.0 has no built-in Rust profile, so `quality.json` leaves JavaScript and TypeScript extensions empty and runs Rust formatting, Clippy, and `cargo check` directly. Build and functional tests remain separate.
 
+### Contributing
+
+Keep example changes runnable with the interpreter.
+
+## Repo
+
 ### Structure
 
 `aussieplusplus/` contains the Rust crate and interpreter binary. `flag.aussie` and `flag-right-side-up.aussie` are runnable source examples.
 
-### References
-
-- [Rust crate manifest](aussieplusplus/Cargo.toml)
-- [Flag source](flag.aussie)
 - [Right-side-up source](flag-right-side-up.aussie)
 
-### Contributing
+## License
 
-Keep example changes runnable with the interpreter.
+No license file is present. Get permission from the repository owner before reusing or redistributing the source.
