@@ -26,6 +26,10 @@ The interpreter prints a celebratory message after a sample executes.
 
 ## Development
 
+### Local servers
+
+This repository has no local web-server script. The interpreter runs from the command line; its hosted playground is linked above.
+
 From the repository root:
 
 ```sh
