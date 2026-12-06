@@ -1,6 +1,11 @@
-import { runQualityFromCfg } from "@terra-symposium/hygiene/cli";
-import { fileURLToPath } from "node:url";
+/**
+ * scripts/hygiene.mjs
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
 
-const configPath = fileURLToPath(new URL("../quality.json", import.meta.url));
+import { runQualityFromCfg } from '@terra-symposium/hygiene/cli';
+import { fileURLToPath } from 'node:url';
 
-await runQualityFromCfg(configPath, process.argv.slice(2));
+await runQualityFromCfg(fileURLToPath(new URL('../quality.json', import.meta.url)), process.argv.slice(2));

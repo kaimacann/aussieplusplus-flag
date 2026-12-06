@@ -48,7 +48,7 @@
       "args": [
         "fmt",
         "--manifest-path",
-        "aussieplusplus/Cargo.toml",
+        "Cargo.toml",
         "--",
         "--check"
       ]
@@ -59,7 +59,7 @@
       "args": [
         "clippy",
         "--manifest-path",
-        "aussieplusplus/Cargo.toml",
+        "Cargo.toml",
         "--all-targets",
         "--",
         "-D",

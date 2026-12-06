@@ -1,7 +1,11 @@
-import js from "@eslint/js";
-import globals from "globals";
+/**
+ * eslint.config.mjs
+ */
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
 
-export default [
-  { languageOptions: { globals: globals.node } },
-  js.configs.recommended,
-];
+import js from '@eslint/js';
+import globals from 'globals';
+
+export default [{ languageOptions: { globals: globals.node } }, js.configs.recommended];
