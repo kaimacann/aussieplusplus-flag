@@ -10,9 +10,9 @@ importers:
       "@eslint/js":
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.14.0(jiti@2.7.0))
-      "@terra-symposium/standards-quality":
-        specifier: 2.2.0
-        version: 2.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      "@terra-symposium/hygiene":
+        specifier: 3.0.2
+        version: 3.0.2(eslint@10.14.0(jiti@2.7.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       eslint:
         specifier: ^10.13.0
         version: 10.14.0(jiti@2.7.0)
@@ -525,111 +525,27 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  "@terra-symposium/standards-documentation@0.2.0":
+  "@terra-symposium/boundaries@0.3.1":
     resolution:
       {
-        integrity: sha512-k4Ojz193iVYrsYoErbUmKdep938Gt7mOzmUZrrsILkHA8hKohJoyIkkkCB9ZiwcK36M2cWkBTxGf/8qYPMIP1g==,
-      }
-    engines: { node: ">=18.18" }
-    hasBin: true
-
-  "@terra-symposium/standards-error-boundaries@0.1.2":
-    resolution:
-      {
-        integrity: sha512-dpFbMiXw+44yWxfyurxQ+Ff/R7dAZfUB1jgXHypU/JHlYqMt56DQNlqGySK+7NGfwnBYbCObHvTGzSMGjEfxjA==,
+        integrity: sha512-79R+z/yd3cfnHlCs+DofqrpP4fWzH7B/uHLGy5PM+mdFLh+dG6NdItUk+K1BRwMagVvQ68RqrHvLEI8lxye2Pw==,
       }
     peerDependencies:
       react: ">=18"
       react-dom: ">=18"
 
-  "@terra-symposium/standards-formatting@0.2.0":
+  "@terra-symposium/hygiene@3.0.2":
     resolution:
       {
-        integrity: sha512-3nqa8lgrYdAJyHN+tKh+QZQxv73ztqBcTwSOX7+Llt7rEQDNFZzfVbApasCnGtOlgapSUhPJhwa6K9YOQCVlew==,
-      }
-    engines: { node: ">=18.18" }
-    hasBin: true
-
-  "@terra-symposium/standards-imports@0.2.0":
-    resolution:
-      {
-        integrity: sha512-svEu614d/kh0eBLuzkcHLVuZMXBC87kGCAGfZ1Fxekd2P6bmM9KY5jeENGupsbfZJGPvkLGZvD7Cobzk5Txr7A==,
-      }
-    engines: { node: ">=18.18" }
-    hasBin: true
-
-  "@terra-symposium/standards-language-checks@0.2.0":
-    resolution:
-      {
-        integrity: sha512-nZ7MC+0ZQj1zq2O5jH8bDkXX1UjynvwikQz8sN1r0ZI50CvgdgV125NGyZU4y+YqJy1g04EATG4nIKQfFexcZw==,
-      }
-    engines: { node: ">=18.18" }
-    hasBin: true
-
-  "@terra-symposium/standards-naming@0.2.0":
-    resolution:
-      {
-        integrity: sha512-s4ZBtwrXR05yHY+zmODh4Cdm8AnX3IUQTg2+Gr9OO1GWbD/vVwa6zz+2eKLUx3v7pnQqPxSRxwG6aOst4BItyg==,
-      }
-    engines: { node: ">=18.18" }
-    hasBin: true
-
-  "@terra-symposium/standards-patterns@0.2.0":
-    resolution:
-      {
-        integrity: sha512-5HnjjVU5WHBDK7D6d4rwdnWHShYSjvDsRpOOd9gBMOGsb6cd/9I34JdJlvCOjBNS9D6GVcI3+jrcz2i4OFl6zA==,
-      }
-    engines: { node: ">=18.18" }
-    hasBin: true
-
-  "@terra-symposium/standards-quality-core@0.2.0":
-    resolution:
-      {
-        integrity: sha512-Bf6hLNLIKMW/rPhnpy7nYO0JjpTSeITcW0ldpiIsxeTNUnUmcH5XRrtiD7rZQx/MDmQ/JRVFDeaLUsLlv1ywFw==,
-      }
-    engines: { node: ">=18.18" }
-
-  "@terra-symposium/standards-quality-reports@0.2.0":
-    resolution:
-      {
-        integrity: sha512-f9IcdNssufEZNFXEriYJ0Q4SNOOZ296ymHRRQz9zte48KTs83AWAWM7SPmR64rF+9eu+/yZVuaZ3v96Geapfmg==,
-      }
-    engines: { node: ">=18.18" }
-    hasBin: true
-
-  "@terra-symposium/standards-quality@2.2.0":
-    resolution:
-      {
-        integrity: sha512-SlVSaWHT/ctHjDcS2Av5nUzmVb+p+A1EyodXGa7BOVmHZ+CySg7/EEXyTExr2fZxbSEAEwlgi6gB6cU3Nfvr2Q==,
-      }
-    engines: { node: ">=18.18" }
-    hasBin: true
-
-  "@terra-symposium/standards-refactoring@0.2.0":
-    resolution:
-      {
-        integrity: sha512-2iLOCBaN+nejwp+JaDCEnZDHTzIVB97MDuHQ/5TpDrqgMicgTpTQKWGUw/wTpNVV3Osi5UmwF782JLk7wC1JRA==,
-      }
-    engines: { node: ">=18.18" }
-    hasBin: true
-
-  "@terra-symposium/standards-security@0.2.0":
-    resolution:
-      {
-        integrity: sha512-M46DQ/laqrQABpfnHR5KwNDVqCilzr8Fn4Xla41SEK6Xvra0S1mVyUf2Q5QuGb4SXOabyYUgUEoVdgZLXeVL8A==,
-      }
-    engines: { node: ">=18.18" }
-    hasBin: true
-
-  "@terra-symposium/standards-ui-quality@0.2.0":
-    resolution:
-      {
-        integrity: sha512-Spo3EyOfAfpa6q6FsEM1t+nAz/YFwlcDpNKpl5u8GXsskJgogRQEEZzcvYESX4WhoksxTY+WMF903aQvzAy3RQ==,
+        integrity: sha512-+GqGsHjsb37S52eYCd2jyzZ89FEuBJp58rTC67MDg6eNmtn0i8q6VZ8eAtllCIEY3okNKXAmCWAEqJECDu+mlw==,
       }
     engines: { node: ">=18.18" }
     hasBin: true
     peerDependencies:
-      "@terra-symposium/standards-error-boundaries": ^0.1.2
+      eslint: ">=9"
+    peerDependenciesMeta:
+      eslint:
+        optional: true
 
   "@tybys/wasm-util@0.10.4":
     resolution:
@@ -1443,83 +1359,20 @@ snapshots:
   "@oxc-resolver/binding-win32-x64-msvc@11.24.2":
     optional: true
 
-  "@terra-symposium/standards-documentation@0.2.0":
-    dependencies:
-      "@terra-symposium/standards-quality-core": 0.2.0
-      typescript: 5.9.3
-
-  "@terra-symposium/standards-error-boundaries@0.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)":
+  "@terra-symposium/boundaries@0.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)":
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  "@terra-symposium/standards-formatting@0.2.0":
+  "@terra-symposium/hygiene@3.0.2(eslint@10.14.0(jiti@2.7.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)":
     dependencies:
-      "@terra-symposium/standards-documentation": 0.2.0
-      "@terra-symposium/standards-quality-core": 0.2.0
+      "@terra-symposium/boundaries": 0.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       typescript: 5.9.3
-
-  "@terra-symposium/standards-imports@0.2.0":
-    dependencies:
-      "@terra-symposium/standards-documentation": 0.2.0
-      "@terra-symposium/standards-quality-core": 0.2.0
-      typescript: 5.9.3
-
-  "@terra-symposium/standards-language-checks@0.2.0":
-    dependencies:
-      "@terra-symposium/standards-quality-core": 0.2.0
-
-  "@terra-symposium/standards-naming@0.2.0":
-    dependencies:
-      "@terra-symposium/standards-quality-core": 0.2.0
-      typescript: 5.9.3
-
-  "@terra-symposium/standards-patterns@0.2.0":
-    dependencies:
-      "@terra-symposium/standards-quality-core": 0.2.0
-      typescript: 5.9.3
-
-  "@terra-symposium/standards-quality-core@0.2.0":
-    dependencies:
-      typescript: 5.9.3
-
-  "@terra-symposium/standards-quality-reports@0.2.0":
-    dependencies:
-      "@terra-symposium/standards-quality-core": 0.2.0
-
-  "@terra-symposium/standards-quality@2.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)":
-    dependencies:
-      "@terra-symposium/standards-documentation": 0.2.0
-      "@terra-symposium/standards-error-boundaries": 0.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      "@terra-symposium/standards-formatting": 0.2.0
-      "@terra-symposium/standards-imports": 0.2.0
-      "@terra-symposium/standards-language-checks": 0.2.0
-      "@terra-symposium/standards-naming": 0.2.0
-      "@terra-symposium/standards-patterns": 0.2.0
-      "@terra-symposium/standards-quality-core": 0.2.0
-      "@terra-symposium/standards-quality-reports": 0.2.0
-      "@terra-symposium/standards-refactoring": 0.2.0
-      "@terra-symposium/standards-security": 0.2.0
-      "@terra-symposium/standards-ui-quality": 0.2.0(@terra-symposium/standards-error-boundaries@0.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
-      typescript: 5.9.3
+    optionalDependencies:
+      eslint: 10.14.0(jiti@2.7.0)
     transitivePeerDependencies:
       - react
       - react-dom
-
-  "@terra-symposium/standards-refactoring@0.2.0":
-    dependencies:
-      "@terra-symposium/standards-quality-core": 0.2.0
-      typescript: 5.9.3
-
-  "@terra-symposium/standards-security@0.2.0":
-    dependencies:
-      "@terra-symposium/standards-quality-core": 0.2.0
-
-  "@terra-symposium/standards-ui-quality@0.2.0(@terra-symposium/standards-error-boundaries@0.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))":
-    dependencies:
-      "@terra-symposium/standards-error-boundaries": 0.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      "@terra-symposium/standards-quality-core": 0.2.0
-      typescript: 5.9.3
 
   "@tybys/wasm-util@0.10.4":
     dependencies:

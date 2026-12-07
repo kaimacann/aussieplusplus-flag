@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@terra-symposium/standards-quality": "2.2.0",
+    "@terra-symposium/hygiene": "3.0.2",
     "eslint": "^10.13.0",
     "globals": "^16.5.0",
     "knip": "^6.44.1",
