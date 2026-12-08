@@ -15,8 +15,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.14.0(jiti@2.7.0))
       '@terra-symposium/hygiene':
-        specifier: latest
-        version: 3.0.1(eslint@10.14.0(jiti@2.7.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 3.0.2
+        version: 3.0.2(eslint@10.14.0(jiti@2.7.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@terra-symposium/skills':
         specifier: latest
         version: 0.1.3
@@ -447,8 +447,8 @@ packages:
       react: '>=18'
       react-dom: '>=18'
 
-  '@terra-symposium/hygiene@3.0.1':
-    resolution: {integrity: sha512-HCEMVcm7X0+j17Q0krtKtI0IXFJFQKZ+TGpwECG9suvfB0/XqOdJiJr9jr8257VUvUqI82AR4R0lXI0rCRZMDg==}
+  '@terra-symposium/hygiene@3.0.2':
+    resolution: {integrity: sha512-+GqGsHjsb37S52eYCd2jyzZ89FEuBJp58rTC67MDg6eNmtn0i8q6VZ8eAtllCIEY3okNKXAmCWAEqJECDu+mlw==}
     engines: {node: '>=18.18'}
     hasBin: true
     peerDependencies:
@@ -1211,7 +1211,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@terra-symposium/hygiene@3.0.1(eslint@10.14.0(jiti@2.7.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@terra-symposium/hygiene@3.0.2(eslint@10.14.0(jiti@2.7.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@terra-symposium/boundaries': 0.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       typescript: 5.9.3
