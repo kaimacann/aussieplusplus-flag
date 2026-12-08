@@ -1,2 +1,6 @@
 # Keep authored CSS outside Prettier.
 **/*.css
+
+# Keep generated dependency lockfiles out of repository formatting.
+pnpm-lock.yaml
+config/pnpm-lock.yaml

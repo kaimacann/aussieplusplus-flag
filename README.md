@@ -26,14 +26,14 @@ The interpreter prints a celebratory message after a sample executes. This repos
 
 ## Validation
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm run hygiene:check` | Run the configured Terra Hygiene checks |
-| `cargo fmt -- --check` | Check Rust formatting |
-| `cargo clippy --all-targets -- -D warnings` | Run Rust lints |
-| `cargo test` | Run Rust unit tests |
-| `pnpm run test` | Run the project test suite and both sample programs |
-| `pnpm run build` | Build the interpreter and generated documentation |
+| Command                                     | Purpose                                             |
+| ------------------------------------------- | --------------------------------------------------- |
+| `pnpm run hygiene:check`                    | Run the configured Terra Hygiene checks             |
+| `cargo fmt -- --check`                      | Check Rust formatting                               |
+| `cargo clippy --all-targets -- -D warnings` | Run Rust lints                                      |
+| `cargo test`                                | Run Rust unit tests                                 |
+| `pnpm run test`                             | Run the project test suite and both sample programs |
+| `pnpm run build`                            | Build the interpreter and generated documentation   |
 
 Install Node.js and pnpm 10.30.3 before running the pnpm commands. Terra Hygiene runs the configured Rust formatting, Clippy, and `cargo check` commands from `quality.json`.
 

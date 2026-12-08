@@ -4,7 +4,7 @@
 /**
  * Shared formatting style for this repository.
  */
-const config = {
+const cfg = {
 	arrowParens: 'avoid',
 	jsxSingleQuote: true,
 	printWidth: 200,
@@ -13,4 +13,4 @@ const config = {
 	useTabs: true,
 	overrides: [{ files: ['**/*.md', '**/*.mdx'], options: { parser: 'mdx', objectWrap: 'collapse' } }],
 };
-module.exports = config;
+module.exports = cfg;

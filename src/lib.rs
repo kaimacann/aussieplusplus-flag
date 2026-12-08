@@ -62,7 +62,10 @@ mod tests {
         let result = interpret("G'DAY MATE!\nGIMME missing;\nCHEERS C***!");
 
         assert!(result.is_err());
-        assert!(result.unwrap_err().to_string().contains("Resolver reported"));
+        assert!(result
+            .unwrap_err()
+            .to_string()
+            .contains("Resolver reported"));
     }
 
     #[test]
@@ -70,6 +73,9 @@ mod tests {
         let result = interpret("G'DAY MATE!\nIMPOHT ME FUNC NotAFunction;\nCHEERS C***!");
 
         assert!(result.is_err());
-        assert!(result.unwrap_err().to_string().contains("CAN'T FIND THE IMPORT NotAFunction"));
+        assert!(result
+            .unwrap_err()
+            .to_string()
+            .contains("CAN'T FIND THE IMPORT NotAFunction"));
     }
 }
